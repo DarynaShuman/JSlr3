@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>ЛР3 – Функції в JavaScript</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; line-height: 1.5; }
+    h1 { text-align: center; }
+    section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+    button { margin: 4px 0; padding: 6px 12px; cursor: pointer; }
+    .out { background: #f7f7f7; padding: 8px; border-radius: 5px; white-space: pre-wrap; margin-top: 6px; }
+  </style>
+</head>
+<body>
+<h1>Лабораторна робота №3 – Функції в JavaScript</h1>
+<p>Виконані індивідуальні завдання (рівні 4–12 балів).</p>
+
+<!-- Рівень 4–6 -->
+<section>
+  <h2>Рівень 4–6 балів</h2>
+
+  <h3>1) Повне ім’я та привітання</h3>
+  <p>getFullName(firstName, lastName) та showGreeting(fullName, age).</p>
+  <button onclick="task1_fullName()">Виконати завдання 1</button>
+  <div id="out1" class="out"></div>
+
+  <h3>2) Інформація про студента та оцінка</h3>
+  <p>getStudentInfo(), checkGrade(score), showResult(name, grade).</p>
+  <button onclick="task2_student()">Виконати завдання 2</button>
+  <div id="out2" class="out"></div>
+
+  <h3>3) Розрахунок чайових</h3>
+  <p>calculateTip(amount, percent = 10), showBillResult(amount, tip).</p>
+  <button onclick="task3_tips()">Виконати завдання 3</button>
+  <div id="out3" class="out"></div>
+</section>
+
+<!-- Рівень 7–9 -->
+<section>
+  <h2>Рівень 7–9 балів</h2>
+
+  <h3>1) Таймер привітання з колбеком</h3>
+  <p>startGreetingTimer(message, seconds, callback).</p>
+  <button onclick="task4_greetingTimer()">Запустити таймер</button>
+  <div id="out4" class="out"></div>
+
+  <h3>2) Калькулятор із функцією calculate()</h3>
+  <p>calculate(a, b, operation) та showCalcResult().</p>
+  <button onclick="task5_calculator()">Виконати калькулятор</button>
+  <div id="out5" class="out"></div>
+
+  <h3>3) Лічильник кліків (closure)</h3>
+  <p>createClickCounter() – замикання, що запам’ятовує стан.</p>
+  <button onclick="task6_clickCounter()">Зробити кілька викликів</button>
+  <div id="out6" class="out"></div>
+</section>
+
+<!-- Рівень 10–12 -->
+<section>
+  <h2>Рівень 10–12 балів</h2>
+
+  <h3>1) Генератор випадкових чисел</h3>
+  <p>randomGenerator(min, max) + кнопка Next number.</p>
+  <button id="initRandom" onclick="initRandomGenerator()">Запустити генератор</button>
+  <button id="next" onclick="showNextRandom()" disabled>Next number</button>
+  <div id="outRandom" class="out"></div>
+
+  <h3>2) Генератор паролів</h3>
+  <p>passwordGenerator() – приймає символи через next(value) до 'done'.</p>
+  <button onclick="runPasswordGenerator()">Запустити генератор паролю</button>
+  <div id="outPassword" class="out"></div>
+
+  <h3>3) Генератор діалогів (чат-бот)</h3>
+  <p>chatBot() – проста розмова з користувачем через генератор.</p>
+  <button onclick="runChatBot()">Почати діалог з ботом</button>
+  <div id="outChat" class="out"></div>
+
+  <h3>4) Втрата контексту this і фіксація методом</h3>
+  <p>Кнопка нижче викликає метод say() об’єкта з правильним this.</p>
+  <button id="hello">Say</button>
+  <div id="outHello" class="out"></div>
+</section>
+
+<script>
+  // -------- Рівень 4–6 --------
+
+  function getFullName(firstName, lastName) {
+    return firstName + " " + lastName;
+  }
+
+  function showGreeting(fullName, age) {
+    const msg = `Hello, ${fullName}! You are ${age} years old.`;
+    alert(msg);
+    document.getElementById("out1").textContent = msg;
+  }
+
+  function task1_fullName() {
+    const firstName = prompt("Введіть ваше ім’я:");
+    if (firstName === null) return;
+    const lastName = prompt("Введіть ваше прізвище:");
+    if (lastName === null) return;
+    const age = prompt("Введіть ваш вік:");
+    if (age === null) return;
+
+    const fullName = getFullName(firstName, lastName);
+    showGreeting(fullName, age);
+  }
+
+  function getStudentInfo() {
+    const name = prompt("Введіть ім’я студента:");
+    if (name === null) return null;
+    const scoreStr = prompt("Введіть бал студента (0–12):");
+    if (scoreStr === null) return null;
+    const score = Number(scoreStr);
+    if (Number.isNaN(score)) {
+      alert("Бал має бути числом.");
+      return null;
+    }
+    return { name, score };
+  }
+
+  function checkGrade(score) {
+    if (score >= 10 && score <= 12) return "Excellent";
+    if (score >= 7 && score <= 9) return "Good";
+    if (score >= 4 && score <= 6) return "Satisfactory";
+    return "Fail";
+  }
+
+  function showStudentResult(name, grade) {
+    const msg = `Student: ${name}\nGrade: ${grade}`;
+    alert(msg);
+    document.getElementById("out2").textContent = msg;
+  }
+
+  function task2_student() {
+    const info = getStudentInfo();
+    if (!info) return;
+    const grade = checkGrade(info.score);
+    showStudentResult(info.name, grade);
+  }
+
+  function calculateTip(amount, percent = 10) {
+    return amount * percent / 100;
+  }
+
+  function showBillResult(amount, tip, percent = 10) {
+    const total = amount + tip;
+    const msg =
+      `Bill: ${amount} грн\n` +
+      `Tip (${percent}%): ${tip} грн\n` +
+      `Total: ${total} грн`;
+    alert(msg);
+    document.getElementById("out3").textContent = msg;
+  }
+
+  function task3_tips() {
+    const amountStr = prompt("Введіть суму рахунку (грн):");
+    if (amountStr === null) return;
+    const amount = Number(amountStr);
+    if (Number.isNaN(amount)) {
+      alert("Сума має бути числом.");
+      return;
+    }
+    const percentStr = prompt("Введіть відсоток чайових (Enter = 10%):");
+    const percent = percentStr === null || percentStr.trim() === ""
+      ? 10
+      : Number(percentStr);
+    if (Number.isNaN(percent)) {
+      alert("Відсоток має бути числом.");
+      return;
+    }
+    const tip = calculateTip(amount, percent);
+    showBillResult(amount, tip, percent);
+  }
+
+  // -------- Рівень 7–9 --------
+
+  function startGreetingTimer(message, seconds, callback) {
+    const ms = seconds * 1000;
+    document.getElementById("out4").textContent =
+      `Очікуємо ${seconds} секунд...`;
+    setTimeout(() => {
+      alert(message);
+      callback();
+    }, ms);
+  }
+
+  function task4_greetingTimer() {
+    const msg = prompt("Введіть повідомлення для відображення:");
+    if (msg === null) return;
+    const secStr = prompt("Через скільки секунд (наприклад, 3):");
+    if (secStr === null) return;
+    const seconds = Number(secStr);
+    if (Number.isNaN(seconds) || seconds <= 0) {
+      alert("Кількість секунд має бути додатнім числом.");
+      return;
+    }
+    const cb = () => alert("Time is up!");
+    startGreetingTimer(msg, seconds, cb);
+  }
+
+  function calculate(a, b, operation) {
+    switch (operation) {
+      case "+": return a + b;
+      case "-": return a - b;
+      case "*": return a * b;
+      case "/": return b !== 0 ? a / b : "Division by zero";
+      default: return "Invalid operation";
+    }
+  }
+
+  function showCalcResult() {
+    const aStr = prompt("Введіть перше число:");
+    if (aStr === null) return;
+    const bStr = prompt("Введіть друге число:");
+    if (bStr === null) return;
+    const op = prompt("Введіть операцію (+, -, *, /):");
+    if (op === null) return;
+
+    const a = Number(aStr);
+    const b = Number(bStr);
+    if (Number.isNaN(a) || Number.isNaN(b)) {
+      alert("Потрібно вводити числа.");
+      return;
+    }
+    const result = calculate(a, b, op);
+    alert("Результат: " + result);
+    document.getElementById("out5").textContent =
+      `a = ${a}, b = ${b}, op = "${op}", result = ${result}`;
+  }
+
+  function task5_calculator() {
+    showCalcResult();
+  }
+
+  function createClickCounter() {
+    let count = 0;
+    return function () {
+      count++;
+      console.log("Click count:", count);
+      return count;
+    };
+  }
+
+  const clickCounter = createClickCounter();
+
+  function task6_clickCounter() {
+    let log = "Виклики лічильника:\n";
+    for (let i = 0; i < 5; i++) {
+      const value = clickCounter();
+      log += `Виклик ${i + 1}: count = ${value}\n`;
+    }
+    document.getElementById("out6").textContent = log +
+      "\nПодивись також у консоль (F12 → Console).";
+  }
+
+  // -------- Рівень 10–12 --------
+
+  let randomGenInstance = null;
+
+  function* randomGenerator(min, max) {
+    while (true) {
+      const value = Math.floor(Math.random() * (max - min + 1)) + min;
+      yield value;
+    }
+  }
+
+  function initRandomGenerator() {
+    const minStr = prompt("Введіть мінімальне значення:");
+    if (minStr === null) return;
+    const maxStr = prompt("Введіть максимальне значення:");
+    if (maxStr === null) return;
+    const min = Number(minStr);
+    const max = Number(maxStr);
+    if (Number.isNaN(min) || Number.isNaN(max) || min > max) {
+      alert("Неправильні межі.");
+      return;
+    }
+    randomGenInstance = randomGenerator(min, max);
+    document.getElementById("outRandom").textContent =
+      `Генератор ініціалізовано для діапазону [${min}; ${max}].`;
+    document.getElementById("next").disabled = false;
+  }
+
+  function showNextRandom() {
+    if (!randomGenInstance) {
+      alert("Спочатку ініціалізуйте генератор.");
+      return;
+    }
+    const { value } = randomGenInstance.next();
+    const out = document.getElementById("outRandom");
+    out.textContent += `\nНаступне число: ${value}`;
+  }
+
+  function* passwordGenerator() {
+    let password = "";
+    while (true) {
+      const ch = yield;
+      if (ch === "done") {
+        return password;
+      }
+      password += ch;
+    }
+  }
+
+  function runPasswordGenerator() {
+    const gen = passwordGenerator();
+    gen.next(); // старт генератора
+    while (true) {
+      const input = prompt("Введіть символ паролю (або 'done' для завершення):");
+      if (input === null) return;
+      if (input === "done") {
+        const result = gen.next("done");
+        const password = result.value || "";
+        alert("Ваш пароль: " + password);
+        document.getElementById("outPassword").textContent =
+          "Сформований пароль: " + password;
+        break;
+      } else {
+        gen.next(input);
+      }
+    }
+  }
+
+  function* chatBot() {
+    const name = yield "Hi! What is your name?";
+    const mood = yield `Nice to meet you, ${name}! How are you?`;
+    yield `I see, you are "${mood}". Goodbye, ${name}!`;
+    return "Chat finished";
+  }
+
+  function runChatBot() {
+    const gen = chatBot();
+    let step = gen.next();
+    let history = "";
+
+    while (!step.done) {
+      const question = step.value;
+      const answer = prompt(question);
+      if (answer === null) {
+        document.getElementById("outChat").textContent =
+          "Діалог було перервано користувачем.";
+        return;
+      }
+      history += `Bot: ${question}\nYou: ${answer}\n\n`;
+      step = gen.next(answer);
+    }
+
+    history += "Bot: " + step.value;
+    alert("Діалог завершено. Подивись історію на сторінці.");
+    document.getElementById("outChat").textContent = history;
+  }
+
+  const helloBtn = document.getElementById("hello");
+  const outHello = document.getElementById("outHello");
+
+  const user = {
+    name: null,
+    say() {
+      alert(`Hello, ${this.name}!`);
+    }
+  };
+
+  (function initHello() {
+    const name = prompt("Введіть ім’я для привітання (кнопка Say):");
+    if (name === null || name.trim() === "") {
+      user.name = "Anonymous";
+    } else {
+      user.name = name.trim();
+    }
+    outHello.textContent =
+      `Кнопка привітається з ім’ям: ${user.name}\n` +
+      `Контекст this зафіксовано через bind().`;
+    helloBtn.addEventListener("click", user.say.bind(user));
+  })();
+</script>
+</body>
+</html>
